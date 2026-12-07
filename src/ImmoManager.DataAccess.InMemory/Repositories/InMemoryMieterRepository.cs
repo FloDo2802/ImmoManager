@@ -61,6 +61,8 @@ public sealed class InMemoryMieterRepository : IMieterRepository
                 existing.Grundmiete = mieter.Grundmiete;
                 existing.Nebenkosten = mieter.Nebenkosten;
                 existing.BezahlteKaution = mieter.BezahlteKaution;
+                existing.Einzugsdatum = mieter.Einzugsdatum;
+                existing.Auszugsdatum = mieter.Auszugsdatum;
             }
 
             return Task.CompletedTask;

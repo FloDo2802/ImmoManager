@@ -67,7 +67,9 @@ public sealed class SqliteRepositoryIntegrationTests : IDisposable
             Telefonnummer = "+49 172 8844221",
             Grundmiete = 700.50m,
             Nebenkosten = 149.50m,
-            BezahlteKaution = 2100.00m
+            BezahlteKaution = 2100.00m,
+            Einzugsdatum = new DateTime(2024, 5, 1),
+            Auszugsdatum = null
         });
 
         var mieter2 = await mieterService.CreateAsync(new Mieter
@@ -78,7 +80,9 @@ public sealed class SqliteRepositoryIntegrationTests : IDisposable
             Telefonnummer = "+49 172 9911002",
             Grundmiete = 545.00m,
             Nebenkosten = 105.00m,
-            BezahlteKaution = 1636.50m
+            BezahlteKaution = 1636.50m,
+            Einzugsdatum = new DateTime(2024, 6, 15),
+            Auszugsdatum = new DateTime(2026, 9, 30)
         });
 
         await vermietungService.SetMieterForWohnungAsync(wohnung.Id, [mieter1.Id, mieter2.Id]);
@@ -91,6 +95,21 @@ public sealed class SqliteRepositoryIntegrationTests : IDisposable
         Assert.Equal(2, loaded.Mieter.Count);
         Assert.Equal(1500.00m, loaded.SummeGesamtmiete);
         Assert.Equal(3736.50m, loaded.SummeKaution);
+
+        var loadedClara = Assert.Single(loaded.Mieter, m => m.Id == mieter1.Id);
+        Assert.Equal(new DateTime(2024, 5, 1), loadedClara.Einzugsdatum);
+        Assert.Null(loadedClara.Auszugsdatum);
+
+        var loadedFelix = Assert.Single(loaded.Mieter, m => m.Id == mieter2.Id);
+        Assert.Equal(new DateTime(2024, 6, 15), loadedFelix.Einzugsdatum);
+        Assert.Equal(new DateTime(2026, 9, 30), loadedFelix.Auszugsdatum);
+
+        // Update Auszugsdatum von einem Datum zurück auf null
+        loadedFelix.Auszugsdatum = null;
+        await mieterService.UpdateAsync(loadedFelix);
+        var reloadedFelix = await mieterService.GetByIdAsync(mieter2.Id);
+        Assert.NotNull(reloadedFelix);
+        Assert.Null(reloadedFelix.Auszugsdatum);
 
         // Update rooms and keep both tenants linked cleanly in a transaction
         loaded.Raeume =

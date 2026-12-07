@@ -65,4 +65,39 @@ public sealed class ValidationTests
         Assert.False(result.IsValid);
         Assert.Equal(4, result.Errors.Count);
     }
+
+    [Fact]
+    public void MieterValidator_AllowsNullAuszugsdatum_AndRejectsAuszugBeforeEinzug()
+    {
+        var validator = new MieterValidator();
+
+        var validWithoutMoveOut = validator.Validate(new Mieter
+        {
+            Vorname = "Anna",
+            Nachname = "Schmidt",
+            Alter = 30,
+            Telefonnummer = "0170 999888",
+            Grundmiete = 900m,
+            Nebenkosten = 200m,
+            BezahlteKaution = 2700m,
+            Einzugsdatum = new DateTime(2025, 3, 1),
+            Auszugsdatum = null
+        });
+        Assert.True(validWithoutMoveOut.IsValid);
+
+        var invalidRange = validator.Validate(new Mieter
+        {
+            Vorname = "Anna",
+            Nachname = "Schmidt",
+            Alter = 30,
+            Telefonnummer = "0170 999888",
+            Grundmiete = 900m,
+            Nebenkosten = 200m,
+            BezahlteKaution = 2700m,
+            Einzugsdatum = new DateTime(2025, 3, 1),
+            Auszugsdatum = new DateTime(2025, 2, 15)
+        });
+        Assert.False(invalidRange.IsValid);
+        Assert.Single(invalidRange.Errors);
+    }
 }

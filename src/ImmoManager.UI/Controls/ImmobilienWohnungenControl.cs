@@ -43,8 +43,6 @@ public partial class ImmobilienWohnungenControl : UserControl
             i.Id,
             string.IsNullOrWhiteSpace(i.Bezeichnung) ? "–" : i.Bezeichnung,
             i.Adresse,
-            i.Flurnummer,
-            i.Wohnungen.Count,
             i)).ToList();
 
         gridImmobilien.SelectionChanged -= gridImmobilien_SelectionChanged;
@@ -76,7 +74,7 @@ public partial class ImmobilienWohnungenControl : UserControl
 
     private async void gridImmobilien_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex >= 0) await EditImmobilieAsync();
+        if (e.RowIndex >= 0) await ShowImmobilieDetailsAsync();
     }
 
     private async void gridWohnungen_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
@@ -85,6 +83,8 @@ public partial class ImmobilienWohnungenControl : UserControl
     }
 
     private async void btnImmoAdd_Click(object? sender, EventArgs e) => await CreateImmobilieAsync();
+
+    private async void btnImmoDetails_Click(object? sender, EventArgs e) => await ShowImmobilieDetailsAsync();
 
     private async void btnImmoEdit_Click(object? sender, EventArgs e) => await EditImmobilieAsync();
 
@@ -156,6 +156,7 @@ public partial class ImmobilienWohnungenControl : UserControl
         var hasImmo = GetSelectedImmobilie() is not null;
         var hasWohnung = GetSelectedWohnung() is not null;
 
+        btnImmoDetails.Enabled = hasImmo;
         btnImmoEdit.Enabled = hasImmo;
         btnImmoDelete.Enabled = hasImmo;
         btnWohnungAdd.Enabled = hasImmo;
@@ -182,6 +183,20 @@ public partial class ImmobilienWohnungenControl : UserControl
             await ReloadAsync(selectImmobilieId: created.Id);
             await NotifyDataChangedAsync();
         });
+    }
+
+    private async Task ShowImmobilieDetailsAsync()
+    {
+        var selected = GetSelectedImmobilie();
+        if (selected is null) return;
+
+        using var detailsDialog = new ImmobilieDetailsDialog(selected);
+        detailsDialog.ShowDialog(FindForm());
+
+        if (detailsDialog.EditRequested)
+        {
+            await EditImmobilieAsync();
+        }
     }
 
     private async Task EditImmobilieAsync()
@@ -402,8 +417,6 @@ public partial class ImmobilienWohnungenControl : UserControl
         int Id,
         string Bezeichnung,
         string Adresse,
-        string Flurnummer,
-        int AnzahlWohnungen,
         Immobilie Entity);
 
     private sealed record WohnungRow(

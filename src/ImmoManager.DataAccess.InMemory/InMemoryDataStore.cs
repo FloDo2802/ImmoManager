@@ -42,7 +42,9 @@ public sealed class InMemoryDataStore
         Telefonnummer = source.Telefonnummer,
         Grundmiete = source.Grundmiete,
         Nebenkosten = source.Nebenkosten,
-        BezahlteKaution = source.BezahlteKaution
+        BezahlteKaution = source.BezahlteKaution,
+        Einzugsdatum = source.Einzugsdatum,
+        Auszugsdatum = source.Auszugsdatum
     };
 
     public static Raum Clone(Raum source) => new()

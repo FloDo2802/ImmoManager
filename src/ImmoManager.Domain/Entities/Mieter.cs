@@ -1,7 +1,7 @@
 namespace ImmoManager.Domain.Entities;
 
 /// <summary>
-/// Repräsentiert einen Mieter mit Stammdaten, Mietaufschlüsselung und gezahlter Kaution.
+/// Repräsentiert einen Mieter mit Stammdaten, Mietaufschlüsselung, Kaution sowie Ein- und Auszugsdatum.
 /// </summary>
 public sealed class Mieter
 {
@@ -34,6 +34,16 @@ public sealed class Mieter
     /// Bereits bezahlte Mietkaution in Euro.
     /// </summary>
     public decimal BezahlteKaution { get; set; }
+
+    /// <summary>
+    /// Datum des Einzugs.
+    /// </summary>
+    public DateTime Einzugsdatum { get; set; } = DateTime.Today;
+
+    /// <summary>
+    /// Optionales Auszugsdatum (null, solange der Mieter noch nicht ausgezogen ist).
+    /// </summary>
+    public DateTime? Auszugsdatum { get; set; }
 
     public string VollstaendigerName => $"{Vorname} {Nachname}".Trim();
 }

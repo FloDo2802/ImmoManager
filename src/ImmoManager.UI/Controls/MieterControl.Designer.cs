@@ -24,6 +24,7 @@ partial class MieterControl
         System.Windows.Forms.DataGridViewCellStyle alterStyle = new System.Windows.Forms.DataGridViewCellStyle();
         System.Windows.Forms.DataGridViewCellStyle currencyStyle = new System.Windows.Forms.DataGridViewCellStyle();
         System.Windows.Forms.DataGridViewCellStyle boldCurrencyStyle = new System.Windows.Forms.DataGridViewCellStyle();
+        System.Windows.Forms.DataGridViewCellStyle dateStyle = new System.Windows.Forms.DataGridViewCellStyle();
         this.tlpRoot = new System.Windows.Forms.TableLayoutPanel();
         this.lblTitle = new System.Windows.Forms.Label();
         this.pnlToolbar = new System.Windows.Forms.Panel();
@@ -41,6 +42,8 @@ partial class MieterControl
         this.colNebenkosten = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colGesamtmiete = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colKaution = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        this.colEinzugsdatum = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        this.colAuszugsdatum = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colWohnungen = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.tlpRoot.SuspendLayout();
         this.pnlToolbar.SuspendLayout();
@@ -201,6 +204,8 @@ partial class MieterControl
             this.colNebenkosten,
             this.colGesamtmiete,
             this.colKaution,
+            this.colEinzugsdatum,
+            this.colAuszugsdatum,
             this.colWohnungen});
         defaultStyle.BackColor = System.Drawing.Color.White;
         defaultStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
@@ -289,7 +294,26 @@ partial class MieterControl
         this.colKaution.HeaderText = "Bezahlte Kaution";
         this.colKaution.Name = "colKaution";
         this.colKaution.ReadOnly = true;
-        this.colKaution.Width = 125;
+        this.colKaution.Width = 115;
+        // 
+        // colEinzugsdatum
+        // 
+        this.colEinzugsdatum.DataPropertyName = "EinzugsdatumText";
+        dateStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+        this.colEinzugsdatum.DefaultCellStyle = dateStyle;
+        this.colEinzugsdatum.HeaderText = "Einzug";
+        this.colEinzugsdatum.Name = "colEinzugsdatum";
+        this.colEinzugsdatum.ReadOnly = true;
+        this.colEinzugsdatum.Width = 90;
+        // 
+        // colAuszugsdatum
+        // 
+        this.colAuszugsdatum.DataPropertyName = "AuszugsdatumText";
+        this.colAuszugsdatum.DefaultCellStyle = dateStyle;
+        this.colAuszugsdatum.HeaderText = "Auszug";
+        this.colAuszugsdatum.Name = "colAuszugsdatum";
+        this.colAuszugsdatum.ReadOnly = true;
+        this.colAuszugsdatum.Width = 90;
         // 
         // colWohnungen
         // 
@@ -337,5 +361,7 @@ partial class MieterControl
     private System.Windows.Forms.DataGridViewTextBoxColumn colNebenkosten;
     private System.Windows.Forms.DataGridViewTextBoxColumn colGesamtmiete;
     private System.Windows.Forms.DataGridViewTextBoxColumn colKaution;
+    private System.Windows.Forms.DataGridViewTextBoxColumn colEinzugsdatum;
+    private System.Windows.Forms.DataGridViewTextBoxColumn colAuszugsdatum;
     private System.Windows.Forms.DataGridViewTextBoxColumn colWohnungen;
 }

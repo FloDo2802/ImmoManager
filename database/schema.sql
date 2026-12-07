@@ -20,7 +20,9 @@ CREATE TABLE IF NOT EXISTS mieter (
     telefonnummer TEXT NOT NULL,
     grundmiete TEXT NOT NULL DEFAULT '0',
     nebenkosten TEXT NOT NULL DEFAULT '0',
-    bezahlte_kaution TEXT NOT NULL DEFAULT '0'
+    bezahlte_kaution TEXT NOT NULL DEFAULT '0',
+    einzugsdatum TEXT NOT NULL DEFAULT '',
+    auszugsdatum TEXT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_mieter_name ON mieter (nachname, vorname);

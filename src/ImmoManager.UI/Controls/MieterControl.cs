@@ -56,6 +56,8 @@ public partial class MieterControl : UserControl
             m.Nebenkosten,
             m.Gesamtmiete,
             m.BezahlteKaution,
+            m.Einzugsdatum.ToString("dd.MM.yyyy"),
+            m.Auszugsdatum.HasValue ? m.Auszugsdatum.Value.ToString("dd.MM.yyyy") : "–",
             wohnungenByMieter.GetValueOrDefault(m.Id, "(Keine Wohnung zugewiesen)"),
             m)).ToList();
 
@@ -223,6 +225,8 @@ public partial class MieterControl : UserControl
         decimal Nebenkosten,
         decimal Gesamtmiete,
         decimal BezahlteKaution,
+        string EinzugsdatumText,
+        string AuszugsdatumText,
         string ZugewieseneWohnungen,
         Mieter Entity);
 }

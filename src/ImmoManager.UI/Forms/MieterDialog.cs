@@ -3,7 +3,7 @@ using ImmoManager.Domain.Entities;
 namespace ImmoManager.UI.Forms;
 
 /// <summary>
-/// Modaler Dialog zum Anlegen und Bearbeiten eines Mieters inkl. Mietaufschlüsselung und Kaution (SRP).
+/// Modaler Dialog zum Anlegen und Bearbeiten eines Mieters inkl. Mietaufschlüsselung, Kaution sowie Ein- und Auszugsdatum (SRP).
 /// </summary>
 public partial class MieterDialog : Form
 {
@@ -18,13 +18,18 @@ public partial class MieterDialog : Form
         Telefonnummer = txtTelefon.Text.Trim(),
         Grundmiete = numGrundmiete.Value,
         Nebenkosten = numNebenkosten.Value,
-        BezahlteKaution = numKaution.Value
+        BezahlteKaution = numKaution.Value,
+        Einzugsdatum = dtpEinzugsdatum.Value.Date,
+        Auszugsdatum = dtpAuszugsdatum.Checked ? dtpAuszugsdatum.Value.Date : null
     };
 
     public MieterDialog()
     {
         InitializeComponent();
         Text = "Neuen Mieter anlegen";
+        dtpEinzugsdatum.Value = DateTime.Today;
+        dtpAuszugsdatum.Value = DateTime.Today;
+        dtpAuszugsdatum.Checked = false;
         UpdateGesamtmiete();
     }
 
@@ -43,6 +48,18 @@ public partial class MieterDialog : Form
             numGrundmiete.Value = Math.Clamp(existing.Grundmiete, numGrundmiete.Minimum, numGrundmiete.Maximum);
             numNebenkosten.Value = Math.Clamp(existing.Nebenkosten, numNebenkosten.Minimum, numNebenkosten.Maximum);
             numKaution.Value = Math.Clamp(existing.BezahlteKaution, numKaution.Minimum, numKaution.Maximum);
+            dtpEinzugsdatum.Value = ClampDate(existing.Einzugsdatum, dtpEinzugsdatum);
+
+            if (existing.Auszugsdatum.HasValue)
+            {
+                dtpAuszugsdatum.Value = ClampDate(existing.Auszugsdatum.Value, dtpAuszugsdatum);
+                dtpAuszugsdatum.Checked = true;
+            }
+            else
+            {
+                dtpAuszugsdatum.Value = dtpEinzugsdatum.Value;
+                dtpAuszugsdatum.Checked = false;
+            }
         }
 
         UpdateGesamtmiete();
@@ -59,6 +76,13 @@ public partial class MieterDialog : Form
         lblGesamtmieteWert.Text = $"{total:C2} / Monat";
     }
 
+    private static DateTime ClampDate(DateTime value, DateTimePicker picker)
+    {
+        if (value < picker.MinDate) return picker.MinDate;
+        if (value > picker.MaxDate) return picker.MaxDate;
+        return value.Date;
+    }
+
     private void btnSave_Click(object? sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(txtVorname.Text)
@@ -69,6 +93,17 @@ public partial class MieterDialog : Form
                 this,
                 "Bitte füllen Sie Vorname, Nachname und Telefonnummer aus.",
                 "Eingabe unvollständig",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (dtpAuszugsdatum.Checked && dtpAuszugsdatum.Value.Date < dtpEinzugsdatum.Value.Date)
+        {
+            MessageBox.Show(
+                this,
+                "Das Auszugsdatum darf nicht vor dem Einzugsdatum liegen.",
+                "Ungültiger Zeitraum",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
             return;

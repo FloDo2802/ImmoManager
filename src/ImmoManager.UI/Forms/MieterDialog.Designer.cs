@@ -35,6 +35,10 @@ partial class MieterDialog
         this.lblGesamtmieteWert = new System.Windows.Forms.Label();
         this.lblKaution = new System.Windows.Forms.Label();
         this.numKaution = new System.Windows.Forms.NumericUpDown();
+        this.lblEinzugsdatum = new System.Windows.Forms.Label();
+        this.dtpEinzugsdatum = new System.Windows.Forms.DateTimePicker();
+        this.lblAuszugsdatum = new System.Windows.Forms.Label();
+        this.dtpAuszugsdatum = new System.Windows.Forms.DateTimePicker();
         this.flpButtons = new System.Windows.Forms.FlowLayoutPanel();
         this.btnSave = new System.Windows.Forms.Button();
         this.btnCancel = new System.Windows.Forms.Button();
@@ -49,7 +53,7 @@ partial class MieterDialog
         // tlpMain
         // 
         this.tlpMain.ColumnCount = 2;
-        this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 175F));
+        this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 185F));
         this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
         this.tlpMain.Controls.Add(this.lblVorname, 0, 0);
         this.tlpMain.Controls.Add(this.txtVorname, 1, 0);
@@ -67,12 +71,18 @@ partial class MieterDialog
         this.tlpMain.Controls.Add(this.lblGesamtmieteWert, 1, 6);
         this.tlpMain.Controls.Add(this.lblKaution, 0, 7);
         this.tlpMain.Controls.Add(this.numKaution, 1, 7);
-        this.tlpMain.Controls.Add(this.flpButtons, 0, 9);
+        this.tlpMain.Controls.Add(this.lblEinzugsdatum, 0, 8);
+        this.tlpMain.Controls.Add(this.dtpEinzugsdatum, 1, 8);
+        this.tlpMain.Controls.Add(this.lblAuszugsdatum, 0, 9);
+        this.tlpMain.Controls.Add(this.dtpAuszugsdatum, 1, 9);
+        this.tlpMain.Controls.Add(this.flpButtons, 0, 11);
         this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
         this.tlpMain.Location = new System.Drawing.Point(0, 0);
         this.tlpMain.Name = "tlpMain";
         this.tlpMain.Padding = new System.Windows.Forms.Padding(18);
-        this.tlpMain.RowCount = 10;
+        this.tlpMain.RowCount = 12;
+        this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+        this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
@@ -83,7 +93,7 @@ partial class MieterDialog
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
         this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 44F));
-        this.tlpMain.Size = new System.Drawing.Size(490, 420);
+        this.tlpMain.Size = new System.Drawing.Size(500, 496);
         this.tlpMain.TabIndex = 0;
         // 
         // lblVorname
@@ -91,7 +101,7 @@ partial class MieterDialog
         this.lblVorname.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVorname.Location = new System.Drawing.Point(21, 18);
         this.lblVorname.Name = "lblVorname";
-        this.lblVorname.Size = new System.Drawing.Size(169, 38);
+        this.lblVorname.Size = new System.Drawing.Size(179, 38);
         this.lblVorname.TabIndex = 0;
         this.lblVorname.Text = "Vorname *:";
         this.lblVorname.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -99,7 +109,7 @@ partial class MieterDialog
         // txtVorname
         // 
         this.txtVorname.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.txtVorname.Location = new System.Drawing.Point(193, 23);
+        this.txtVorname.Location = new System.Drawing.Point(203, 23);
         this.txtVorname.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.txtVorname.Name = "txtVorname";
         this.txtVorname.PlaceholderText = "Vorname";
@@ -111,7 +121,7 @@ partial class MieterDialog
         this.lblNachname.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblNachname.Location = new System.Drawing.Point(21, 56);
         this.lblNachname.Name = "lblNachname";
-        this.lblNachname.Size = new System.Drawing.Size(169, 38);
+        this.lblNachname.Size = new System.Drawing.Size(179, 38);
         this.lblNachname.TabIndex = 2;
         this.lblNachname.Text = "Nachname *:";
         this.lblNachname.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -119,7 +129,7 @@ partial class MieterDialog
         // txtNachname
         // 
         this.txtNachname.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.txtNachname.Location = new System.Drawing.Point(193, 61);
+        this.txtNachname.Location = new System.Drawing.Point(203, 61);
         this.txtNachname.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.txtNachname.Name = "txtNachname";
         this.txtNachname.PlaceholderText = "Nachname";
@@ -131,14 +141,14 @@ partial class MieterDialog
         this.lblAlter.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblAlter.Location = new System.Drawing.Point(21, 94);
         this.lblAlter.Name = "lblAlter";
-        this.lblAlter.Size = new System.Drawing.Size(169, 38);
+        this.lblAlter.Size = new System.Drawing.Size(179, 38);
         this.lblAlter.TabIndex = 4;
         this.lblAlter.Text = "Alter (Jahre) *:";
         this.lblAlter.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         // 
         // numAlter
         // 
-        this.numAlter.Location = new System.Drawing.Point(193, 99);
+        this.numAlter.Location = new System.Drawing.Point(203, 99);
         this.numAlter.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.numAlter.Maximum = new decimal(new int[] { 120, 0, 0, 0 });
         this.numAlter.Minimum = new decimal(new int[] { 18, 0, 0, 0 });
@@ -152,7 +162,7 @@ partial class MieterDialog
         this.lblTelefon.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblTelefon.Location = new System.Drawing.Point(21, 132);
         this.lblTelefon.Name = "lblTelefon";
-        this.lblTelefon.Size = new System.Drawing.Size(169, 38);
+        this.lblTelefon.Size = new System.Drawing.Size(179, 38);
         this.lblTelefon.TabIndex = 6;
         this.lblTelefon.Text = "Telefonnummer *:";
         this.lblTelefon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -160,7 +170,7 @@ partial class MieterDialog
         // txtTelefon
         // 
         this.txtTelefon.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.txtTelefon.Location = new System.Drawing.Point(193, 137);
+        this.txtTelefon.Location = new System.Drawing.Point(203, 137);
         this.txtTelefon.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.txtTelefon.Name = "txtTelefon";
         this.txtTelefon.PlaceholderText = "z. B. +49 170 1234567";
@@ -172,7 +182,7 @@ partial class MieterDialog
         this.lblGrundmiete.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblGrundmiete.Location = new System.Drawing.Point(21, 170);
         this.lblGrundmiete.Name = "lblGrundmiete";
-        this.lblGrundmiete.Size = new System.Drawing.Size(169, 38);
+        this.lblGrundmiete.Size = new System.Drawing.Size(179, 38);
         this.lblGrundmiete.TabIndex = 8;
         this.lblGrundmiete.Text = "Grundmiete (€):";
         this.lblGrundmiete.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -181,7 +191,7 @@ partial class MieterDialog
         // 
         this.numGrundmiete.DecimalPlaces = 2;
         this.numGrundmiete.Increment = new decimal(new int[] { 10, 0, 0, 0 });
-        this.numGrundmiete.Location = new System.Drawing.Point(193, 175);
+        this.numGrundmiete.Location = new System.Drawing.Point(203, 175);
         this.numGrundmiete.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.numGrundmiete.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
         this.numGrundmiete.Name = "numGrundmiete";
@@ -196,7 +206,7 @@ partial class MieterDialog
         this.lblNebenkosten.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblNebenkosten.Location = new System.Drawing.Point(21, 208);
         this.lblNebenkosten.Name = "lblNebenkosten";
-        this.lblNebenkosten.Size = new System.Drawing.Size(169, 38);
+        this.lblNebenkosten.Size = new System.Drawing.Size(179, 38);
         this.lblNebenkosten.TabIndex = 10;
         this.lblNebenkosten.Text = "Nebenkosten (€):";
         this.lblNebenkosten.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -205,7 +215,7 @@ partial class MieterDialog
         // 
         this.numNebenkosten.DecimalPlaces = 2;
         this.numNebenkosten.Increment = new decimal(new int[] { 10, 0, 0, 0 });
-        this.numNebenkosten.Location = new System.Drawing.Point(193, 213);
+        this.numNebenkosten.Location = new System.Drawing.Point(203, 213);
         this.numNebenkosten.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.numNebenkosten.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
         this.numNebenkosten.Name = "numNebenkosten";
@@ -220,7 +230,7 @@ partial class MieterDialog
         this.lblGesamtmieteTitel.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblGesamtmieteTitel.Location = new System.Drawing.Point(21, 246);
         this.lblGesamtmieteTitel.Name = "lblGesamtmieteTitel";
-        this.lblGesamtmieteTitel.Size = new System.Drawing.Size(169, 38);
+        this.lblGesamtmieteTitel.Size = new System.Drawing.Size(179, 38);
         this.lblGesamtmieteTitel.TabIndex = 12;
         this.lblGesamtmieteTitel.Text = "Gesamtmiete (berechnet):";
         this.lblGesamtmieteTitel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -230,7 +240,7 @@ partial class MieterDialog
         this.lblGesamtmieteWert.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblGesamtmieteWert.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
         this.lblGesamtmieteWert.ForeColor = System.Drawing.Color.FromArgb(30, 58, 95);
-        this.lblGesamtmieteWert.Location = new System.Drawing.Point(196, 246);
+        this.lblGesamtmieteWert.Location = new System.Drawing.Point(206, 246);
         this.lblGesamtmieteWert.Name = "lblGesamtmieteWert";
         this.lblGesamtmieteWert.Size = new System.Drawing.Size(273, 38);
         this.lblGesamtmieteWert.TabIndex = 13;
@@ -242,7 +252,7 @@ partial class MieterDialog
         this.lblKaution.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKaution.Location = new System.Drawing.Point(21, 284);
         this.lblKaution.Name = "lblKaution";
-        this.lblKaution.Size = new System.Drawing.Size(169, 38);
+        this.lblKaution.Size = new System.Drawing.Size(179, 38);
         this.lblKaution.TabIndex = 14;
         this.lblKaution.Text = "Bezahlte Kaution (€):";
         this.lblKaution.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -251,7 +261,7 @@ partial class MieterDialog
         // 
         this.numKaution.DecimalPlaces = 2;
         this.numKaution.Increment = new decimal(new int[] { 10, 0, 0, 0 });
-        this.numKaution.Location = new System.Drawing.Point(193, 289);
+        this.numKaution.Location = new System.Drawing.Point(203, 289);
         this.numKaution.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.numKaution.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
         this.numKaution.Name = "numKaution";
@@ -260,6 +270,46 @@ partial class MieterDialog
         this.numKaution.ThousandsSeparator = true;
         this.numKaution.Value = new decimal(new int[] { 2550, 0, 0, 0 });
         // 
+        // lblEinzugsdatum
+        // 
+        this.lblEinzugsdatum.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblEinzugsdatum.Location = new System.Drawing.Point(21, 322);
+        this.lblEinzugsdatum.Name = "lblEinzugsdatum";
+        this.lblEinzugsdatum.Size = new System.Drawing.Size(179, 38);
+        this.lblEinzugsdatum.TabIndex = 16;
+        this.lblEinzugsdatum.Text = "Einzugsdatum *:";
+        this.lblEinzugsdatum.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // dtpEinzugsdatum
+        // 
+        this.dtpEinzugsdatum.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+        this.dtpEinzugsdatum.Location = new System.Drawing.Point(203, 327);
+        this.dtpEinzugsdatum.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+        this.dtpEinzugsdatum.Name = "dtpEinzugsdatum";
+        this.dtpEinzugsdatum.Size = new System.Drawing.Size(160, 24);
+        this.dtpEinzugsdatum.TabIndex = 17;
+        // 
+        // lblAuszugsdatum
+        // 
+        this.lblAuszugsdatum.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblAuszugsdatum.Location = new System.Drawing.Point(21, 360);
+        this.lblAuszugsdatum.Name = "lblAuszugsdatum";
+        this.lblAuszugsdatum.Size = new System.Drawing.Size(179, 38);
+        this.lblAuszugsdatum.TabIndex = 18;
+        this.lblAuszugsdatum.Text = "Auszugsdatum (optional):";
+        this.lblAuszugsdatum.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // dtpAuszugsdatum
+        // 
+        this.dtpAuszugsdatum.Checked = false;
+        this.dtpAuszugsdatum.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+        this.dtpAuszugsdatum.Location = new System.Drawing.Point(203, 365);
+        this.dtpAuszugsdatum.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+        this.dtpAuszugsdatum.Name = "dtpAuszugsdatum";
+        this.dtpAuszugsdatum.ShowCheckBox = true;
+        this.dtpAuszugsdatum.Size = new System.Drawing.Size(160, 24);
+        this.dtpAuszugsdatum.TabIndex = 19;
+        // 
         // flpButtons
         // 
         this.tlpMain.SetColumnSpan(this.flpButtons, 2);
@@ -267,10 +317,10 @@ partial class MieterDialog
         this.flpButtons.Controls.Add(this.btnCancel);
         this.flpButtons.Dock = System.Windows.Forms.DockStyle.Fill;
         this.flpButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-        this.flpButtons.Location = new System.Drawing.Point(21, 361);
+        this.flpButtons.Location = new System.Drawing.Point(21, 437);
         this.flpButtons.Name = "flpButtons";
-        this.flpButtons.Size = new System.Drawing.Size(448, 38);
-        this.flpButtons.TabIndex = 16;
+        this.flpButtons.Size = new System.Drawing.Size(458, 38);
+        this.flpButtons.TabIndex = 20;
         this.flpButtons.WrapContents = false;
         // 
         // btnSave
@@ -280,7 +330,7 @@ partial class MieterDialog
         this.btnSave.FlatAppearance.BorderSize = 0;
         this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnSave.ForeColor = System.Drawing.Color.White;
-        this.btnSave.Location = new System.Drawing.Point(320, 0);
+        this.btnSave.Location = new System.Drawing.Point(330, 0);
         this.btnSave.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
         this.btnSave.Name = "btnSave";
         this.btnSave.Size = new System.Drawing.Size(120, 32);
@@ -297,7 +347,7 @@ partial class MieterDialog
         this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(226, 232, 240);
         this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-        this.btnCancel.Location = new System.Drawing.Point(202, 0);
+        this.btnCancel.Location = new System.Drawing.Point(212, 0);
         this.btnCancel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
         this.btnCancel.Name = "btnCancel";
         this.btnCancel.Size = new System.Drawing.Size(110, 32);
@@ -312,7 +362,7 @@ partial class MieterDialog
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
         this.CancelButton = this.btnCancel;
-        this.ClientSize = new System.Drawing.Size(490, 420);
+        this.ClientSize = new System.Drawing.Size(500, 496);
         this.Controls.Add(this.tlpMain);
         this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -350,6 +400,10 @@ partial class MieterDialog
     private System.Windows.Forms.Label lblGesamtmieteWert;
     private System.Windows.Forms.Label lblKaution;
     private System.Windows.Forms.NumericUpDown numKaution;
+    private System.Windows.Forms.Label lblEinzugsdatum;
+    private System.Windows.Forms.DateTimePicker dtpEinzugsdatum;
+    private System.Windows.Forms.Label lblAuszugsdatum;
+    private System.Windows.Forms.DateTimePicker dtpAuszugsdatum;
     private System.Windows.Forms.FlowLayoutPanel flpButtons;
     private System.Windows.Forms.Button btnSave;
     private System.Windows.Forms.Button btnCancel;

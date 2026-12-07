@@ -68,5 +68,7 @@ public sealed class MieterService : IMieterService
         mieter.Grundmiete = Math.Round(mieter.Grundmiete, 2, MidpointRounding.AwayFromZero);
         mieter.Nebenkosten = Math.Round(mieter.Nebenkosten, 2, MidpointRounding.AwayFromZero);
         mieter.BezahlteKaution = Math.Round(mieter.BezahlteKaution, 2, MidpointRounding.AwayFromZero);
+        mieter.Einzugsdatum = mieter.Einzugsdatum.Date;
+        mieter.Auszugsdatum = mieter.Auszugsdatum?.Date;
     }
 }

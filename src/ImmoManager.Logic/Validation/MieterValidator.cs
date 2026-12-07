@@ -3,7 +3,7 @@ using ImmoManager.Domain.Entities;
 namespace ImmoManager.Logic.Validation;
 
 /// <summary>
-/// Validiert die Stammdaten eines Mieters (Name, Alter, Telefonnummer, Miete, Kaution).
+/// Validiert die Stammdaten eines Mieters (Name, Alter, Telefonnummer, Miete, Kaution, Ein- und Auszugsdatum).
 /// </summary>
 public sealed class MieterValidator : IValidator<Mieter>
 {
@@ -50,6 +50,16 @@ public sealed class MieterValidator : IValidator<Mieter>
         if (entity.BezahlteKaution < 0)
         {
             errors.Add("Die bezahlte Kaution darf nicht negativ sein.");
+        }
+
+        if (entity.Einzugsdatum == default || entity.Einzugsdatum.Year < 1900)
+        {
+            errors.Add("Bitte geben Sie ein gültiges Einzugsdatum an.");
+        }
+
+        if (entity.Auszugsdatum.HasValue && entity.Auszugsdatum.Value.Date < entity.Einzugsdatum.Date)
+        {
+            errors.Add("Das Auszugsdatum darf nicht vor dem Einzugsdatum liegen.");
         }
 
         return new ValidationResult(errors);

@@ -57,7 +57,9 @@ public sealed class InMemoryDataStoreInitializer : IDataStoreInitializer
                 Telefonnummer = "+49 170 4829103",
                 Grundmiete = 1180.00m,
                 Nebenkosten = 240.00m,
-                BezahlteKaution = 3540.00m
+                BezahlteKaution = 3540.00m,
+                Einzugsdatum = new DateTime(2023, 4, 1),
+                Auszugsdatum = null
             };
 
             var mieter2 = new Mieter
@@ -69,7 +71,9 @@ public sealed class InMemoryDataStoreInitializer : IDataStoreInitializer
                 Telefonnummer = "+49 151 9034128",
                 Grundmiete = 890.00m,
                 Nebenkosten = 185.00m,
-                BezahlteKaution = 2670.00m
+                BezahlteKaution = 2670.00m,
+                Einzugsdatum = new DateTime(2022, 10, 15),
+                Auszugsdatum = null
             };
 
             var mieter3 = new Mieter
@@ -81,7 +85,9 @@ public sealed class InMemoryDataStoreInitializer : IDataStoreInitializer
                 Telefonnummer = "+49 176 3182940",
                 Grundmiete = 1450.00m,
                 Nebenkosten = 290.00m,
-                BezahlteKaution = 4350.00m
+                BezahlteKaution = 4350.00m,
+                Einzugsdatum = new DateTime(2024, 1, 1),
+                Auszugsdatum = new DateTime(2026, 12, 31)
             };
 
             _store.Mieter.AddRange([mieter1, mieter2, mieter3]);
