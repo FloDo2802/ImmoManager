@@ -15,15 +15,19 @@ public sealed class InMemoryDataStore
 
     public List<Mieter> Mieter { get; } = [];
 
+    public List<ImmobilieDokument> Dokumente { get; } = [];
+
     private int _nextImmobilieId = 1;
     private int _nextWohnungId = 1;
     private int _nextRaumId = 1;
     private int _nextMieterId = 1;
+    private int _nextDokumentId = 1;
 
     public int NextImmobilieId() => _nextImmobilieId++;
     public int NextWohnungId() => _nextWohnungId++;
     public int NextRaumId() => _nextRaumId++;
     public int NextMieterId() => _nextMieterId++;
+    public int NextDokumentId() => _nextDokumentId++;
 
     public static Immobilie Clone(Immobilie source) => new()
     {
@@ -53,6 +57,21 @@ public sealed class InMemoryDataStore
         WohnungId = source.WohnungId,
         Bezeichnung = source.Bezeichnung,
         Quadratmeter = source.Quadratmeter
+    };
+
+    public static ImmobilieDokument Clone(ImmobilieDokument source, bool includeContent = true) => new()
+    {
+        Id = source.Id,
+        ImmobilieId = source.ImmobilieId,
+        Typ = source.Typ,
+        Bezeichnung = source.Bezeichnung,
+        Dateiname = source.Dateiname,
+        Dateiendung = source.Dateiendung,
+        Dateiinhalt = includeContent ? source.Dateiinhalt.ToArray() : [],
+        Dateigroesse = source.Dateiinhalt.LongLength,
+        BetragOhneMwst = source.BetragOhneMwst,
+        BetragInklMwst = source.BetragInklMwst,
+        HinzugefuegtAm = source.HinzugefuegtAm
     };
 
     public Wohnung CloneWithMieter(Wohnung source)

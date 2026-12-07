@@ -15,11 +15,13 @@ public static class LogicServiceCollectionExtensions
         services.AddSingleton<IValidator<Immobilie>, ImmobilieValidator>();
         services.AddSingleton<IValidator<Wohnung>, WohnungValidator>();
         services.AddSingleton<IValidator<Mieter>, MieterValidator>();
+        services.AddSingleton<IValidator<ImmobilieDokument>, ImmobilieDokumentValidator>();
 
         services.AddScoped<IImmobilieService, ImmobilieService>();
         services.AddScoped<IWohnungService, WohnungService>();
         services.AddScoped<IMieterService, MieterService>();
         services.AddScoped<IVermietungService, VermietungService>();
+        services.AddScoped<IImmobilieDokumentService, ImmobilieDokumentService>();
 
         return services;
     }

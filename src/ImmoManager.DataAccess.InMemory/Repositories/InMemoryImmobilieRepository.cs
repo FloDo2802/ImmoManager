@@ -66,8 +66,9 @@ public sealed class InMemoryImmobilieRepository : IImmobilieRepository
         lock (_store.SyncRoot)
         {
             _store.Immobilien.RemoveAll(i => i.Id == id);
-            // Entspricht ON DELETE CASCADE in MySQL
+            // Entspricht ON DELETE CASCADE in SQLite
             _store.Wohnungen.RemoveAll(w => w.ImmobilieId == id);
+            _store.Dokumente.RemoveAll(d => d.ImmobilieId == id);
             return Task.CompletedTask;
         }
     }

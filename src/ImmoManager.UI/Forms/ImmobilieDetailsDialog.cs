@@ -9,6 +9,8 @@ public partial class ImmobilieDetailsDialog : Form
 {
     public bool EditRequested { get; private set; }
 
+    public bool DocumentsRequested { get; private set; }
+
     public ImmobilieDetailsDialog()
     {
         InitializeComponent();
@@ -46,6 +48,13 @@ public partial class ImmobilieDetailsDialog : Form
     private void btnEdit_Click(object? sender, EventArgs e)
     {
         EditRequested = true;
+        DialogResult = DialogResult.OK;
+        Close();
+    }
+
+    private void btnDokumente_Click(object? sender, EventArgs e)
+    {
+        DocumentsRequested = true;
         DialogResult = DialogResult.OK;
         Close();
     }

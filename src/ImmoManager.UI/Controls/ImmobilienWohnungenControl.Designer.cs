@@ -42,6 +42,7 @@ partial class ImmobilienWohnungenControl
         this.flpImmoToolbar = new System.Windows.Forms.FlowLayoutPanel();
         this.btnImmoAdd = new System.Windows.Forms.Button();
         this.btnImmoDetails = new System.Windows.Forms.Button();
+        this.btnImmoDokumente = new System.Windows.Forms.Button();
         this.btnImmoEdit = new System.Windows.Forms.Button();
         this.btnImmoDelete = new System.Windows.Forms.Button();
         this.gridImmobilien = new System.Windows.Forms.DataGridView();
@@ -99,11 +100,11 @@ partial class ImmobilienWohnungenControl
         this.splitMain.Location = new System.Drawing.Point(12, 12);
         this.splitMain.Name = "splitMain";
         this.splitMain.Panel1.Controls.Add(this.tlpLeft);
-        this.splitMain.Panel1MinSize = 370;
+        this.splitMain.Panel1MinSize = 445;
         this.splitMain.Panel2.Controls.Add(this.splitRight);
         this.splitMain.Panel2MinSize = 420;
         this.splitMain.Size = new System.Drawing.Size(1180, 560);
-        this.splitMain.SplitterDistance = 420;
+        this.splitMain.SplitterDistance = 455;
         this.splitMain.TabIndex = 0;
         // 
         // tlpLeft
@@ -140,13 +141,14 @@ partial class ImmobilienWohnungenControl
         // 
         this.flpImmoToolbar.Controls.Add(this.btnImmoAdd);
         this.flpImmoToolbar.Controls.Add(this.btnImmoDetails);
+        this.flpImmoToolbar.Controls.Add(this.btnImmoDokumente);
         this.flpImmoToolbar.Controls.Add(this.btnImmoEdit);
         this.flpImmoToolbar.Controls.Add(this.btnImmoDelete);
         this.flpImmoToolbar.Dock = System.Windows.Forms.DockStyle.Fill;
         this.flpImmoToolbar.Location = new System.Drawing.Point(3, 33);
         this.flpImmoToolbar.Name = "flpImmoToolbar";
         this.flpImmoToolbar.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-        this.flpImmoToolbar.Size = new System.Drawing.Size(406, 36);
+        this.flpImmoToolbar.Size = new System.Drawing.Size(441, 36);
         this.flpImmoToolbar.TabIndex = 1;
         this.flpImmoToolbar.WrapContents = false;
         // 
@@ -158,9 +160,9 @@ partial class ImmobilienWohnungenControl
         this.btnImmoAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnImmoAdd.ForeColor = System.Drawing.Color.White;
         this.btnImmoAdd.Location = new System.Drawing.Point(0, 4);
-        this.btnImmoAdd.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+        this.btnImmoAdd.Margin = new System.Windows.Forms.Padding(0, 0, 5, 0);
         this.btnImmoAdd.Name = "btnImmoAdd";
-        this.btnImmoAdd.Size = new System.Drawing.Size(92, 32);
+        this.btnImmoAdd.Size = new System.Drawing.Size(74, 32);
         this.btnImmoAdd.TabIndex = 0;
         this.btnImmoAdd.Text = "+ Neu";
         this.btnImmoAdd.UseVisualStyleBackColor = false;
@@ -173,14 +175,30 @@ partial class ImmobilienWohnungenControl
         this.btnImmoDetails.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(226, 232, 240);
         this.btnImmoDetails.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnImmoDetails.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-        this.btnImmoDetails.Location = new System.Drawing.Point(98, 4);
-        this.btnImmoDetails.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+        this.btnImmoDetails.Location = new System.Drawing.Point(79, 4);
+        this.btnImmoDetails.Margin = new System.Windows.Forms.Padding(0, 0, 5, 0);
         this.btnImmoDetails.Name = "btnImmoDetails";
-        this.btnImmoDetails.Size = new System.Drawing.Size(84, 32);
+        this.btnImmoDetails.Size = new System.Drawing.Size(72, 32);
         this.btnImmoDetails.TabIndex = 1;
         this.btnImmoDetails.Text = "Details";
         this.btnImmoDetails.UseVisualStyleBackColor = false;
         this.btnImmoDetails.Click += new System.EventHandler(this.btnImmoDetails_Click);
+        // 
+        // btnImmoDokumente
+        // 
+        this.btnImmoDokumente.BackColor = System.Drawing.Color.White;
+        this.btnImmoDokumente.Cursor = System.Windows.Forms.Cursors.Hand;
+        this.btnImmoDokumente.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(226, 232, 240);
+        this.btnImmoDokumente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this.btnImmoDokumente.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+        this.btnImmoDokumente.Location = new System.Drawing.Point(156, 4);
+        this.btnImmoDokumente.Margin = new System.Windows.Forms.Padding(0, 0, 5, 0);
+        this.btnImmoDokumente.Name = "btnImmoDokumente";
+        this.btnImmoDokumente.Size = new System.Drawing.Size(96, 32);
+        this.btnImmoDokumente.TabIndex = 2;
+        this.btnImmoDokumente.Text = "Dokumente";
+        this.btnImmoDokumente.UseVisualStyleBackColor = false;
+        this.btnImmoDokumente.Click += new System.EventHandler(this.btnImmoDokumente_Click);
         // 
         // btnImmoEdit
         // 
@@ -189,11 +207,11 @@ partial class ImmobilienWohnungenControl
         this.btnImmoEdit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(226, 232, 240);
         this.btnImmoEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnImmoEdit.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-        this.btnImmoEdit.Location = new System.Drawing.Point(188, 4);
-        this.btnImmoEdit.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+        this.btnImmoEdit.Location = new System.Drawing.Point(257, 4);
+        this.btnImmoEdit.Margin = new System.Windows.Forms.Padding(0, 0, 5, 0);
         this.btnImmoEdit.Name = "btnImmoEdit";
-        this.btnImmoEdit.Size = new System.Drawing.Size(96, 32);
-        this.btnImmoEdit.TabIndex = 2;
+        this.btnImmoEdit.Size = new System.Drawing.Size(90, 32);
+        this.btnImmoEdit.TabIndex = 3;
         this.btnImmoEdit.Text = "Bearbeiten";
         this.btnImmoEdit.UseVisualStyleBackColor = false;
         this.btnImmoEdit.Click += new System.EventHandler(this.btnImmoEdit_Click);
@@ -205,11 +223,11 @@ partial class ImmobilienWohnungenControl
         this.btnImmoDelete.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(252, 165, 165);
         this.btnImmoDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnImmoDelete.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-        this.btnImmoDelete.Location = new System.Drawing.Point(290, 4);
-        this.btnImmoDelete.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+        this.btnImmoDelete.Location = new System.Drawing.Point(352, 4);
+        this.btnImmoDelete.Margin = new System.Windows.Forms.Padding(0, 0, 5, 0);
         this.btnImmoDelete.Name = "btnImmoDelete";
-        this.btnImmoDelete.Size = new System.Drawing.Size(84, 32);
-        this.btnImmoDelete.TabIndex = 3;
+        this.btnImmoDelete.Size = new System.Drawing.Size(78, 32);
+        this.btnImmoDelete.TabIndex = 4;
         this.btnImmoDelete.Text = "Löschen";
         this.btnImmoDelete.UseVisualStyleBackColor = false;
         this.btnImmoDelete.Click += new System.EventHandler(this.btnImmoDelete_Click);
@@ -753,6 +771,7 @@ partial class ImmobilienWohnungenControl
     private System.Windows.Forms.FlowLayoutPanel flpImmoToolbar;
     private System.Windows.Forms.Button btnImmoAdd;
     private System.Windows.Forms.Button btnImmoDetails;
+    private System.Windows.Forms.Button btnImmoDokumente;
     private System.Windows.Forms.Button btnImmoEdit;
     private System.Windows.Forms.Button btnImmoDelete;
     private System.Windows.Forms.DataGridView gridImmobilien;

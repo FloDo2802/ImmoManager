@@ -86,6 +86,8 @@ public partial class ImmobilienWohnungenControl : UserControl
 
     private async void btnImmoDetails_Click(object? sender, EventArgs e) => await ShowImmobilieDetailsAsync();
 
+    private void btnImmoDokumente_Click(object? sender, EventArgs e) => ShowImmobilieDokumente();
+
     private async void btnImmoEdit_Click(object? sender, EventArgs e) => await EditImmobilieAsync();
 
     private async void btnImmoDelete_Click(object? sender, EventArgs e) => await DeleteImmobilieAsync();
@@ -157,6 +159,7 @@ public partial class ImmobilienWohnungenControl : UserControl
         var hasWohnung = GetSelectedWohnung() is not null;
 
         btnImmoDetails.Enabled = hasImmo;
+        btnImmoDokumente.Enabled = hasImmo;
         btnImmoEdit.Enabled = hasImmo;
         btnImmoDelete.Enabled = hasImmo;
         btnWohnungAdd.Enabled = hasImmo;
@@ -193,10 +196,25 @@ public partial class ImmobilienWohnungenControl : UserControl
         using var detailsDialog = new ImmobilieDetailsDialog(selected);
         detailsDialog.ShowDialog(FindForm());
 
-        if (detailsDialog.EditRequested)
+        if (detailsDialog.DocumentsRequested)
+        {
+            ShowImmobilieDokumente();
+        }
+        else if (detailsDialog.EditRequested)
         {
             await EditImmobilieAsync();
         }
+    }
+
+    private void ShowImmobilieDokumente()
+    {
+        if (_scopeFactory is null) return;
+
+        var selected = GetSelectedImmobilie();
+        if (selected is null) return;
+
+        using var docsDialog = new ImmobilieDokumenteDialog(_scopeFactory, selected);
+        docsDialog.ShowDialog(FindForm());
     }
 
     private async Task EditImmobilieAsync()

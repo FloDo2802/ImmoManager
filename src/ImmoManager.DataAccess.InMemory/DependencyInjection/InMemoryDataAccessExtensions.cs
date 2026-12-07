@@ -17,6 +17,7 @@ public static class InMemoryDataAccessExtensions
         services.AddScoped<IImmobilieRepository, InMemoryImmobilieRepository>();
         services.AddScoped<IWohnungRepository, InMemoryWohnungRepository>();
         services.AddScoped<IMieterRepository, InMemoryMieterRepository>();
+        services.AddScoped<IImmobilieDokumentRepository, InMemoryImmobilieDokumentRepository>();
         return services;
     }
 }

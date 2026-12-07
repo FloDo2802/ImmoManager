@@ -100,4 +100,47 @@ public sealed class ValidationTests
         Assert.False(invalidRange.IsValid);
         Assert.Single(invalidRange.Errors);
     }
+
+    [Fact]
+    public void ImmobilieDokumentValidator_ValidatesFileTypesAndAmounts()
+    {
+        var validator = new ImmobilieDokumentValidator();
+
+        var validPdfWithoutNetto = validator.Validate(new ImmobilieDokument
+        {
+            ImmobilieId = 1,
+            Typ = DokumentTyp.Grundsteuer,
+            Bezeichnung = "Grundsteuerbescheid 2026",
+            Dateiname = "grundsteuer_2026.pdf",
+            Dateiinhalt = [1, 2, 3],
+            BetragOhneMwst = null,
+            BetragInklMwst = 420.50m
+        });
+        Assert.True(validPdfWithoutNetto.IsValid);
+
+        var validExcelWithNetto = validator.Validate(new ImmobilieDokument
+        {
+            ImmobilieId = 1,
+            Typ = DokumentTyp.Rechnung,
+            Bezeichnung = "Nebenkostenabrechnung",
+            Dateiname = "abrechnung.xlsx",
+            Dateiinhalt = [1, 2, 3],
+            BetragOhneMwst = 100.00m,
+            BetragInklMwst = 119.00m
+        });
+        Assert.True(validExcelWithNetto.IsValid);
+
+        var invalidDoc = validator.Validate(new ImmobilieDokument
+        {
+            ImmobilieId = 1,
+            Typ = DokumentTyp.Sonstiges,
+            Bezeichnung = "Skript",
+            Dateiname = "malware.exe",
+            Dateiinhalt = [],
+            BetragOhneMwst = 200.00m,
+            BetragInklMwst = 150.00m
+        });
+        Assert.False(invalidDoc.IsValid);
+        Assert.Equal(3, invalidDoc.Errors.Count);
+    }
 }

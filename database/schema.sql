@@ -65,3 +65,21 @@ CREATE TABLE IF NOT EXISTS raeume (
 );
 
 CREATE INDEX IF NOT EXISTS idx_raeume_wohnung_id ON raeume (wohnung_id);
+
+CREATE TABLE IF NOT EXISTS immobilie_dokumente (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    immobilie_id INTEGER NOT NULL,
+    typ INTEGER NOT NULL,
+    bezeichnung TEXT NOT NULL,
+    dateiname TEXT NOT NULL,
+    dateiendung TEXT NOT NULL,
+    dateiinhalt BLOB NOT NULL,
+    betrag_ohne_mwst TEXT NULL,
+    betrag_inkl_mwst TEXT NOT NULL DEFAULT '0',
+    hinzugefuegt_am TEXT NOT NULL,
+    CONSTRAINT fk_immobilie_dokumente_immobilien
+        FOREIGN KEY (immobilie_id) REFERENCES immobilien (id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_immobilie_dokumente_immobilie_id ON immobilie_dokumente (immobilie_id);

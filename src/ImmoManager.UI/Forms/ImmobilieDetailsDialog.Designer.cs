@@ -50,6 +50,7 @@ partial class ImmobilieDetailsDialog
         this.flpFooter = new System.Windows.Forms.FlowLayoutPanel();
         this.btnClose = new System.Windows.Forms.Button();
         this.btnEdit = new System.Windows.Forms.Button();
+        this.btnDokumente = new System.Windows.Forms.Button();
         this.tlpRoot.SuspendLayout();
         this.grpStammdaten.SuspendLayout();
         this.tlpStammdaten.SuspendLayout();
@@ -393,6 +394,7 @@ partial class ImmobilieDetailsDialog
         // 
         this.flpFooter.Controls.Add(this.btnClose);
         this.flpFooter.Controls.Add(this.btnEdit);
+        this.flpFooter.Controls.Add(this.btnDokumente);
         this.flpFooter.Dock = System.Windows.Forms.DockStyle.Fill;
         this.flpFooter.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
         this.flpFooter.Location = new System.Drawing.Point(21, 501);
@@ -433,6 +435,22 @@ partial class ImmobilieDetailsDialog
         this.btnEdit.Text = "Bearbeiten...";
         this.btnEdit.UseVisualStyleBackColor = false;
         this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
+        // 
+        // btnDokumente
+        // 
+        this.btnDokumente.BackColor = System.Drawing.Color.White;
+        this.btnDokumente.Cursor = System.Windows.Forms.Cursors.Hand;
+        this.btnDokumente.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(226, 232, 240);
+        this.btnDokumente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this.btnDokumente.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+        this.btnDokumente.Location = new System.Drawing.Point(184, 6);
+        this.btnDokumente.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this.btnDokumente.Name = "btnDokumente";
+        this.btnDokumente.Size = new System.Drawing.Size(130, 32);
+        this.btnDokumente.TabIndex = 2;
+        this.btnDokumente.Text = "Dokumente...";
+        this.btnDokumente.UseVisualStyleBackColor = false;
+        this.btnDokumente.Click += new System.EventHandler(this.btnDokumente_Click);
         // 
         // ImmobilieDetailsDialog
         // 
@@ -487,4 +505,5 @@ partial class ImmobilieDetailsDialog
     private System.Windows.Forms.FlowLayoutPanel flpFooter;
     private System.Windows.Forms.Button btnClose;
     private System.Windows.Forms.Button btnEdit;
+    private System.Windows.Forms.Button btnDokumente;
 }

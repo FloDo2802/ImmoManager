@@ -183,6 +183,75 @@ public sealed class SqliteRepositoryIntegrationTests : IDisposable
         Assert.Null(wohnungAfterImmoDelete);
     }
 
+    [Fact]
+    public async Task ImmobilieDokumente_CrudBlobRoundtripAndCascadeDelete_WorkInSqlite()
+    {
+        var immoService = _provider.GetRequiredService<IImmobilieService>();
+        var dokumentService = _provider.GetRequiredService<IImmobilieDokumentService>();
+
+        var immo = await immoService.CreateAsync(new Immobilie
+        {
+            Bezeichnung = "Haus West",
+            Adresse = "Westring 4",
+            Flurnummer = "Flur 8 / 19"
+        });
+
+        byte[] pdfBytes = [0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x37];
+        byte[] docxBytes = [0x50, 0x4B, 0x03, 0x04];
+
+        var rechnung = await dokumentService.CreateAsync(new ImmobilieDokument
+        {
+            ImmobilieId = immo.Id,
+            Typ = DokumentTyp.Rechnung,
+            Bezeichnung = "Dachreparatur",
+            Dateiname = "Dachreparatur.pdf",
+            Dateiinhalt = pdfBytes,
+            BetragOhneMwst = 1000.00m,
+            BetragInklMwst = 1190.00m
+        });
+
+        var grundsteuer = await dokumentService.CreateAsync(new ImmobilieDokument
+        {
+            ImmobilieId = immo.Id,
+            Typ = DokumentTyp.Grundsteuer,
+            Bezeichnung = "Grundsteuer 2026",
+            Dateiname = "Grundsteuer_2026.docx",
+            Dateiinhalt = docxBytes,
+            BetragOhneMwst = null,
+            BetragInklMwst = 380.25m
+        });
+
+        var list = await dokumentService.GetByImmobilieIdAsync(immo.Id);
+        Assert.Equal(2, list.Count);
+        Assert.All(list, d => Assert.Empty(d.Dateiinhalt));
+
+        var fullRechnung = await dokumentService.GetByIdAsync(rechnung.Id);
+        Assert.NotNull(fullRechnung);
+        Assert.Equal(pdfBytes, fullRechnung.Dateiinhalt);
+        Assert.Equal(1000.00m, fullRechnung.BetragOhneMwst);
+        Assert.Equal(1190.00m, fullRechnung.BetragInklMwst);
+
+        var fullGrundsteuer = await dokumentService.GetByIdAsync(grundsteuer.Id);
+        Assert.NotNull(fullGrundsteuer);
+        Assert.Null(fullGrundsteuer.BetragOhneMwst);
+        Assert.Equal(380.25m, fullGrundsteuer.BetragInklMwst);
+
+        // Metadaten aktualisieren ohne Datei neu hochzuladen -> BLOB muss erhalten bleiben
+        fullRechnung.Bezeichnung = "Dachreparatur (korrigiert)";
+        fullRechnung.Dateiinhalt = [];
+        await dokumentService.UpdateAsync(fullRechnung);
+
+        var reloadedRechnung = await dokumentService.GetByIdAsync(rechnung.Id);
+        Assert.NotNull(reloadedRechnung);
+        Assert.Equal("Dachreparatur (korrigiert)", reloadedRechnung.Bezeichnung);
+        Assert.Equal(pdfBytes, reloadedRechnung.Dateiinhalt);
+
+        // Immobilie löschen -> ON DELETE CASCADE entfernt zugehörige Dokumente
+        await immoService.DeleteAsync(immo.Id);
+        Assert.Null(await dokumentService.GetByIdAsync(rechnung.Id));
+        Assert.Null(await dokumentService.GetByIdAsync(grundsteuer.Id));
+    }
+
     public void Dispose()
     {
         _provider.Dispose();

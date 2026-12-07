@@ -27,6 +27,11 @@ public sealed class Immobilie
     /// </summary>
     public List<Wohnung> Wohnungen { get; set; } = [];
 
+    /// <summary>
+    /// Zugehörige Dokumente (PDF, Excel, Word) der Immobilie.
+    /// </summary>
+    public List<ImmobilieDokument> Dokumente { get; set; } = [];
+
     public string Anzeigename =>
         string.IsNullOrWhiteSpace(Bezeichnung)
             ? Adresse
